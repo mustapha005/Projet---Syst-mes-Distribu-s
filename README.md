@@ -2,7 +2,6 @@
 
 Distributed banking application personalized and maintained by **Mustapha Aarab** ([mustapha005](https://github.com/mustapha005)).
 
-Imported from the supplied `e-bank-ms-app-master.zip` archive. The project combines Spring microservices, service discovery, an API gateway, an Angular interface, and an AI banking assistant.
 
 Repository: [https://github.com/mustapha005/Projet---Syst-mes-Distribu-s](https://github.com/mustapha005/Projet---Syst-mes-Distribu-s)
 
