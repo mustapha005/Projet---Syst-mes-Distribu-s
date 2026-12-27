@@ -1,41 +1,67 @@
-<nav class="navbar navbar-expand-lg navbar-light bg-light">
-  <div class="container-fluid">
-    <a class="navbar-brand" href="#">{{ title }}</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-        <li class="nav-item">
-          <a class="nav-link active" aria-current="page" href="#">Home</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/accounts">Accounts</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/bot">Bot</a>
-        </li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            Dropdown
-          </a>
-          <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-            <li><a class="dropdown-item" href="#">Action</a></li>
-            <li><a class="dropdown-item" href="#">Another action</a></li>
-            <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item" href="#">Something else here</a></li>
-          </ul>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link disabled" href="#" tabindex="-1" aria-disabled="true">Disabled</a>
-        </li>
-      </ul>
-      <form class="d-flex">
-        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
-        <button class="btn btn-outline-success" type="submit">Search</button>
-      </form>
-    </div>
-  </div>
-</nav>
+@if (!auth.token) {
+  <main class="login-shell">
+    <section class="login-panel">
+      <div class="login-brand"><span class="brand-logo"><i class="bi bi-bank2"></i></span><strong>E-Bank</strong></div>
+      <div>
+        <h1>Votre espace bancaire</h1>
+        <p>Connectez-vous pour consulter et gérer vos demandes de crédit.</p>
+      </div>
+      @if(auth.error){<div class="alert alert-danger">{{auth.error}}</div>}
+      <button class="btn btn-primary login-button" (click)="auth.login()"><i class="bi bi-shield-lock"></i> Se connecter avec Keycloak <i class="bi bi-arrow-right ms-auto"></i></button>
+      <small class="muted"><i class="bi bi-lock"></i> Authentification OpenID Connect</small>
+    </section>
+    <aside class="login-visual"><div class="login-orbits"></div><div><span class="login-visual-icon"><i class="bi bi-bank2"></i></span><h2>Votre banque,<br>à portée de main.</h2><p>Déposez vos demandes, suivez vos décisions et retrouvez vos notifications.</p></div></aside>
+  </main>
+} @else {
+<div class="app-shell" [class.sidebar-open]="sidebarOpen()">
+  <aside class="sidebar">
+    <a class="brand" routerLink="/credits" (click)="sidebarOpen.set(false)">
+      <span class="brand-logo"><i class="bi bi-bank2"></i></span>
+      <span><strong>E-Bank<span class="brand-accent">.</span></strong><small>Banque digitale</small></span>
+    </a>
 
-<router-outlet></router-outlet>
+    <div class="sidebar-workspace"><i class="bi" [class.bi-briefcase]="auth.advisor" [class.bi-person-badge]="!auth.advisor"></i><div><small>Espace</small><strong>{{ auth.advisor ? 'Conseiller' : 'Client personnel' }}</strong></div></div>
+
+    <nav class="nav-list" aria-label="Navigation principale">
+      <span class="nav-label">{{ auth.advisor ? 'Gestion bancaire' : 'Mon espace' }}</span>
+      @for (item of navItems; track item.path) {
+        @if (!auth.advisor && $index === 3) { <span class="nav-label nav-label-secondary">Services &amp; compte</span> }
+        <a class="nav-item" [routerLink]="item.path" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" ariaCurrentWhenActive="page" (click)="sidebarOpen.set(false)">
+          <i [class]="'bi ' + item.icon"></i><span>{{ item.label }}</span>
+          <i class="bi bi-chevron-right nav-arrow"></i>
+        </a>
+      }
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-session"><span class="avatar sidebar-avatar">{{ userInitial }}</span><div><strong>{{ auth.username }}</strong><small><i class="bi bi-shield-check"></i> Session authentifiée</small></div></div>
+      <button class="sidebar-logout" (click)="auth.logout()"><i class="bi bi-box-arrow-right"></i> Déconnexion</button>
+    </div>
+  </aside>
+  <div class="sidebar-scrim" (click)="sidebarOpen.set(false)"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn d-lg-none" (click)="sidebarOpen.set(true)" aria-label="Ouvrir le menu"><i class="bi bi-list"></i></button>
+      <div class="page-heading">
+        <h1>{{ pageTitle() }}</h1>
+        @if (pageSubtitle()) { <p>{{ pageSubtitle() }}</p> }
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" (click)="themeService.toggle()" aria-label="Changer de thème" title="Changer de thème">
+          <i class="bi" [class.bi-moon-stars-fill]="themeService.theme() === 'light'" [class.bi-sun-fill]="themeService.theme() === 'dark'"></i>
+        </button>
+        @if (auth.customer && !auth.advisor) {
+          <a class="icon-btn" routerLink="/client/notifications" aria-label="Mes notifications" title="Mes notifications"><i class="bi bi-bell"></i></a>
+          <a class="user-chip" routerLink="/client/profile"><span class="avatar sm profile-avatar">{{ userInitial }}</span><span class="topbar-user">{{ auth.username }}<small>Client</small></span><i class="bi bi-chevron-down topbar-user muted"></i></a>
+        } @else {
+          <div class="user-chip"><span class="avatar sm profile-avatar">{{ userInitial }}</span><span class="topbar-user">{{ auth.username }}<small>Conseiller</small></span></div>
+        }
+      </div>
+      <div class="top-progress" [class.active]="loading.isloading()"></div>
+    </header>
+    <main class="content"><router-outlet /></main>
+  </div>
+</div>
+<app-toasts />
+}

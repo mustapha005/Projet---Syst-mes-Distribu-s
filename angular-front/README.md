@@ -1,21 +1,59 @@
-# E-Bank frontend - Mustapha Aarab
+# AngularFront
 
-Angular interface for the E-Bank distributed systems project maintained by **Mustapha Aarab** (`mustapha005`). This frontend was supplied in `e-bank-ms-app-master.zip` and originally generated with Angular CLI 19.0.7.
+This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.0.7.
 
-From this directory:
+## Development server
 
-```shell
-npm ci
-npm start
+To start a local development server, run:
+
+```bash
+ng serve
 ```
 
-Open http://localhost:4200/accounts for bank accounts or http://localhost:4200/bot for the assistant. Start the backend services and gateway first, following the [project setup guide](../docs/SETUP.md).
+Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
-The existing API requests use the gateway at `http://localhost:9999`. The visible browser title and navigation label are `E-Bank | Mustapha Aarab`; the npm package is named `mustapha-aarab-ebank`.
+## Code scaffolding
 
-```shell
-npm run build
-npm test -- --watch=false --browsers=ChromeHeadless
+Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+
+```bash
+ng generate component component-name
 ```
 
-The production build is written to `dist/angular-front/`. Headless tests require Chrome or a compatible `CHROME_BIN` setting.
+For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+
+```bash
+ng generate --help
+```
+
+## Building
+
+To build the project run:
+
+```bash
+ng build
+```
+
+This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+
+## Running unit tests
+
+To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+
+```bash
+ng test
+```
+
+## Running end-to-end tests
+
+For end-to-end (e2e) testing, run:
+
+```bash
+ng e2e
+```
+
+Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+
+## Additional Resources
+
+For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.

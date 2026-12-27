@@ -32,11 +32,15 @@ build/
 ### VS Code ###
 .vscode/
 
-# Local credentials and frontend build artifacts
 .env
 .env.*
 !.env.example
+**/target/
 **/node_modules/
-**/.angular/
 **/dist/
+
+# Caches et fichiers locaux
+.docker-local/
+**/.angular/
+historique.txt
 *.log

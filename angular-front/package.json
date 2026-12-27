@@ -1,5 +1,5 @@
 {
-  "name": "mustapha-aarab-ebank",
+  "name": "angular-front",
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
@@ -37,10 +37,5 @@
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
     "typescript": "~5.6.2"
-  },
-  "author": "Mustapha Aarab",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/mustapha005/Projet---Syst-mes-Distribu-s.git"
   }
 }
