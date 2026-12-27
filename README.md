@@ -499,7 +499,7 @@ Le script de démonstration crée une demande fictive supplémentaire, vérifie 
 | Client2 consulte la demande de client1 | HTTP 404 | Observé dans les captures partagées |
 | Client accède au dashboard ou prend une décision | HTTP 403 | Observé dans les captures partagées |
 | Filtre de dates et délai moyen | Statistiques cohérentes |Observé dans les captures partagées |
-| Telegram interrompu avant confirmation | Aucune demande supplémentaire | À vérifier manuellement |
+| Telegram interrompu avant confirmation | Aucune demande supplémentaire | Observé dans les captures partagées |
 | Notification après redémarrage | Une notification visible | Observé dans les captures partagées |
 | Rejeu du même eventId | Aucun doublon |Observé dans les captures partagées |
 | Création d'un accès client depuis Angular | Compte Keycloak CLIENT utilisable | Code préparé, test réel à effectuer |
