@@ -496,12 +496,12 @@ Le script de démonstration crée une demande fictive supplémentaire, vérifie 
 | Dépôt Angular et Telegram sous client1 | Deux références et deux canaux | Observé dans les captures partagées |
 | Traitement de la demande Telegram | Statut accepté et compteur mis à jour | Observé dans les captures partagées |
 | Extension `/status` | Statuts identiques à Angular | Observé dans les captures partagées |
-| Client2 consulte la demande de client1 | HTTP 404 | À confirmer par le script |
-| Client accède au dashboard ou prend une décision | HTTP 403 | À confirmer par le script |
-| Filtre de dates et délai moyen | Statistiques cohérentes | À confirmer par le script |
+| Client2 consulte la demande de client1 | HTTP 404 | Observé dans les captures partagées |
+| Client accède au dashboard ou prend une décision | HTTP 403 | Observé dans les captures partagées |
+| Filtre de dates et délai moyen | Statistiques cohérentes |Observé dans les captures partagées |
 | Telegram interrompu avant confirmation | Aucune demande supplémentaire | À vérifier manuellement |
-| Notification après redémarrage | Une notification visible | À confirmer par le script |
-| Rejeu du même eventId | Aucun doublon | À confirmer par le script |
+| Notification après redémarrage | Une notification visible | Observé dans les captures partagées |
+| Rejeu du même eventId | Aucun doublon |Observé dans les captures partagées |
 | Création d'un accès client depuis Angular | Compte Keycloak CLIENT utilisable | Code préparé, test réel à effectuer |
 
 ### Limites de la démonstration
