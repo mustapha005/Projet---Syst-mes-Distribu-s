@@ -88,7 +88,21 @@ Réponse à une question sur les clients via l’assistant connecté aux outils 
 
 ![Assistant IA Gemini](./12-assistant-ia.png)
 
-## 4. Scénarios à compléter
+## 4. Infrastructure et sécurité
+
+#### Realm Keycloak `ebank`
+
+Les trois comptes de démonstration du realm applicatif : `client1`, `client2` et `conseiller`.
+
+![Realm Keycloak ebank et ses utilisateurs de démonstration](./14-keycloak-realm-ebank.png)
+
+#### Pile Docker Compose en exécution
+
+Les conteneurs du projet démarrés, avec les journaux du broker Kafka passé à l'état RUNNING.
+
+![Pile Docker Compose : conteneurs démarrés et journaux du broker Kafka](./15-docker-conteneurs.jpg)
+
+## 5. Scénarios à compléter
 
 - Preuve d’une notification après redémarrage du consommateur Kafka.
 - Preuve du rejeu d’un événement sans doublon.

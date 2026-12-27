@@ -293,7 +293,7 @@ Le tableau de bord indiquait **1 demande en attente, 1 acceptée, 0 refusée** e
 
 > **Évolution visuelle du 27 décembre 2026 :** l’interface E-Bank adopte une palette cuivre, or et crème, avec un thème sombre aux tons bruns. Les captures ci-dessous sont celles de la démonstration des 24–25 décembre et montrent la palette précédente ; les fonctionnalités restent identiques.
 
-Les 13 captures suivantes proviennent de la démonstration réelle sur données fictives. Les champs e-mail et le code Telegram ont été occultés de façon permanente sur les copies destinées au dépôt. Le contenu fonctionnel est conservé.
+Les 15 captures suivantes proviennent de la démonstration réelle sur données fictives. Les champs e-mail et le code Telegram ont été occultés de façon permanente sur les copies destinées au dépôt. Le contenu fonctionnel est conservé.
 
 #### Espace client — vue d’ensemble
 
@@ -389,7 +389,23 @@ Réponse à une question sur les clients via l’assistant connecté aux outils 
 
 </details>
 
-Retrouvez les 13 images dans la [galerie des captures](docs/screenshots/complement/README.md). Les captures de la version initiale sont conservées dans [docs/screenshots](docs/screenshots/) comme archives, sans être confondues avec la nouvelle interface.
+### Infrastructure et sécurité
+
+Les deux captures suivantes documentent le socle technique de la démonstration : le realm Keycloak qui porte les identités et la pile Docker Compose qui exécute l'ensemble des services.
+
+#### Realm Keycloak `ebank`
+
+Le realm applicatif **ebank**, distinct de `master`, regroupe les trois comptes de démonstration : `client1` et `client2` (rôle CLIENT) ainsi que `conseiller` (rôle CONSEILLER). Les adresses utilisent le domaine fictif `example.test`. C'est ce realm qui délivre les jetons OIDC consommés par Angular, par la Gateway et par le parcours Telegram.
+
+![Realm Keycloak ebank et ses utilisateurs de démonstration](docs/screenshots/complement/14-keycloak-realm-ebank.png)
+
+#### Pile Docker Compose en exécution
+
+Les conteneurs du projet démarrés par `docker compose up -d` : Keycloak, le broker Kafka, les microservices métier (`creditservice`, `customerservice`, `ebankservice`, `notificationservice`), la Gateway (9999), l'annuaire Eureka (8761), le bot `credittelegram` et l'assistant `ebankbot`. Les journaux montrent le broker Kafka passant de l'état `RECOVERY` à `RUNNING` puis acceptant les connexions sur le port 9092. Le conteneur ponctuel `kafka-init`, affiché à l'arrêt, a déjà rempli son rôle en attribuant le volume KRaft à l'utilisateur attendu par Kafka.
+
+![Pile Docker Compose : conteneurs démarrés et journaux du broker Kafka](docs/screenshots/complement/15-docker-conteneurs.jpg)
+
+Retrouvez les 15 images dans la [galerie des captures](docs/screenshots/complement/README.md). Les captures de la version initiale sont conservées dans [docs/screenshots](docs/screenshots/) comme archives, sans être confondues avec la nouvelle interface.
 
 > **Validation à compléter :** la capture de la vue client indique 0 notification. Elle ne valide donc pas la reprise du consommateur Kafka ni le rejeu idempotent. Les tests API HTTP 403/404, annulation Telegram avant confirmation et notification/rejeu Kafka doivent encore être démontrés conformément à la [grille de scénarios](docs/scenarios.md).
 
